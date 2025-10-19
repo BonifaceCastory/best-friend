@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Click Me If You Love Me ❤️</title>
+  <style>
+    body {
+      background: linear-gradient(135deg, #ffb6c1, #ff69b4);
+      height: 100vh;
+      overflow: hidden;
+      margin: 0;
+      font-family: 'Comic Sans MS', cursive, sans-serif;
+      user-select: none;
+      text-align: center;
+      position: relative;
+    }
+
+    h1 {
+      position: absolute;
+      top: 30px;
+      left: 50%;
+      transform: translateX(-50%);
+      color: white;
+      font-size: 2rem;
+      text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.3);
+    }
+
+    #loveButton {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background-color: #ff1493;
+      color: white;
+      border: none;
+      padding: 15px 30px;
+      border-radius: 50px;
+      font-size: 1.2rem;
+      cursor: pointer;
+      box-shadow: 0 5px 10px rgba(0, 0, 0, 0.2);
+      transition: background-color 0.2s, opacity 0.4s, transform 0.3s;
+    }
+
+    #loveButton:hover {
+      background-color: #ff69b4;
+    }
+
+    #messageContainer {
+      position: absolute;
+      bottom: 50px;
+      width: 100%;
+      color: white;
+      font-size: 1.3rem;
+      text-align: center;
+    }
+
+    /* Center and animate image */
+    #loveImage {
+      display: none;
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 250px;
+      height: auto;
+      border-radius: 30px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+      z-index: 10;
+      animation: fadeIn 0.6s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translate(-50%, -55%); }
+      to { opacity: 1; transform: translate(-50%, -50%); }
+    }
+  </style>
+</head>
+<body>
+  <h1>Click Me If You Love Me ❤️</h1>
+  <button id="loveButton">Click me!</button>
+
+  <img id="loveImage" src="friend.png" alt="Cute love image">
+
+  <div id="messageContainer">
+    <p id="message"></p>
+  </div>
+
+  <script>
+    const button = document.getElementById('loveButton');
+    const message = document.getElementById('message');
+    const loveImage = document.getElementById('loveImage');
+    let misses = 0;
+    let clicks = 0;
+
+    // Move button randomly on hover
+    button.addEventListener('mouseover', () => {
+      const x = Math.random() * (window.innerWidth - button.offsetWidth);
+      const y = Math.random() * (window.innerHeight - button.offsetHeight - 100);
+
+      button.style.left = `${x}px`;
+      button.style.top = `${y}px`;
+
+      misses++;
+      if (misses >= 7) {
+        message.textContent = "💔 Friendship failed, try again if you care";
+        loveImage.style.display = "none";
+        button.textContent = "Try Again 😅";
+        misses = 0;
+      }
+    });
+
+    // When clicked
+    button.addEventListener('click', () => {
+      clicks++;
+      if (clicks === 1) {
+        message.textContent = "Now I know you cared 😍";
+        loveImage.style.display = "block"; // Show image
+        button.style.opacity = "0"; // Fade out
+        setTimeout(() => {
+          button.style.display = "none"; // Remove from view
+        }, 400); // after fade-out
+      }
+    });
+  </script>
+</body>
+</html>
